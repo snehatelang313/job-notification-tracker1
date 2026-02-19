@@ -1,0 +1,510 @@
+/**
+ * Job Notification Tracker — Route Shell
+ * Extends KodNest Premium Build System
+ */
+
+/* ==========================================================================
+   LAYOUT
+   ========================================================================== */
+
+.jnt-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+}
+
+.jnt-main {
+  flex: 1;
+  padding: var(--space-5) var(--space-4);
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.jnt-outlet {
+  min-height: 200px;
+}
+
+/* ==========================================================================
+   TOP NAVIGATION
+   ========================================================================== */
+
+.jnt-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--color-border-light);
+  background-color: var(--color-bg);
+}
+
+.jnt-nav__brand {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--text-caption);
+  color: var(--color-text);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.jnt-nav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.jnt-nav__link {
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  padding-bottom: var(--space-1);
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.jnt-nav__link:hover {
+  color: var(--color-text);
+}
+
+.jnt-nav__link.is-active {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+/* Hamburger — hidden on desktop */
+.jnt-nav__toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text);
+}
+
+.jnt-nav__hamburger,
+.jnt-nav__hamburger::before,
+.jnt-nav__hamburger::after {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: var(--color-text);
+  border-radius: 1px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.jnt-nav__hamburger::before,
+.jnt-nav__hamburger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.jnt-nav__hamburger {
+  position: relative;
+}
+
+.jnt-nav__hamburger::before {
+  top: -7px;
+}
+
+.jnt-nav__hamburger::after {
+  top: 7px;
+}
+
+.jnt-nav__toggle[aria-expanded="true"] .jnt-nav__hamburger {
+  background-color: transparent;
+}
+
+.jnt-nav__toggle[aria-expanded="true"] .jnt-nav__hamburger::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.jnt-nav__toggle[aria-expanded="true"] .jnt-nav__hamburger::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+/* ==========================================================================
+   RESPONSIVE — Mobile
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .jnt-nav {
+    flex-wrap: wrap;
+  }
+
+  .jnt-nav__toggle {
+    display: flex;
+  }
+
+  .jnt-nav__links {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--color-border-light);
+    margin-top: var(--space-2);
+    gap: 0;
+  }
+
+  .jnt-nav__links.is-open {
+    display: flex;
+  }
+
+  .jnt-nav__link {
+    padding: var(--space-2);
+    border-bottom: none;
+    border-left: 3px solid transparent;
+  }
+
+  .jnt-nav__link.is-active {
+    border-left-color: var(--color-accent);
+    border-bottom-color: transparent;
+  }
+}
+
+/* ==========================================================================
+   LANDING PAGE
+   ========================================================================== */
+
+.jnt-landing {
+  padding: var(--space-5) 0;
+  text-align: left;
+  max-width: 640px;
+}
+
+.jnt-landing__headline {
+  font-family: var(--font-heading);
+  font-size: var(--text-heading-xl);
+  font-weight: 600;
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-text);
+  margin: 0 0 var(--space-2);
+}
+
+.jnt-landing__subtext {
+  font-size: var(--text-body-lg);
+  line-height: var(--line-height-loose);
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-4);
+  max-width: var(--text-max-width);
+}
+
+.jnt-landing__cta {
+  display: inline-block;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-body);
+}
+
+/* ==========================================================================
+   PAGE SHELL
+   ========================================================================== */
+
+.jnt-page {
+  padding: var(--space-5) 0;
+}
+
+.jnt-page__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-heading-xl);
+  font-weight: 600;
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-text);
+  margin: 0 0 var(--space-2);
+}
+
+.jnt-page__subtext {
+  font-size: var(--text-body);
+  color: var(--color-text-muted);
+  margin: 0;
+  max-width: var(--text-max-width);
+}
+
+/* ==========================================================================
+   SETTINGS FORM
+   ========================================================================== */
+
+.jnt-settings {
+  max-width: 480px;
+}
+
+.jnt-settings__field {
+  margin-bottom: var(--space-3);
+}
+
+.jnt-settings__label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--color-text);
+  margin-bottom: var(--space-1);
+}
+
+.jnt-settings .kn-input {
+  width: 100%;
+}
+
+/* ==========================================================================
+   EMPTY STATES
+   ========================================================================== */
+
+.jnt-empty-state {
+  padding: var(--space-5) 0;
+  max-width: var(--text-max-width);
+}
+
+.jnt-empty-state__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-heading-md);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 var(--space-1);
+}
+
+.jnt-empty-state__text {
+  font-size: var(--text-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ==========================================================================
+   PROOF PLACEHOLDER
+   ========================================================================== */
+
+.jnt-proof-placeholder {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius);
+  background-color: white;
+  max-width: 480px;
+}
+
+.jnt-proof-placeholder__text {
+  font-size: var(--text-body);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ==========================================================================
+   FILTER BAR
+   ========================================================================== */
+
+.jnt-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.jnt-filter__search {
+  flex: 1;
+  min-width: 180px;
+}
+
+.jnt-filter__select {
+  min-width: 140px;
+}
+
+/* ==========================================================================
+   JOB CARDS
+   ========================================================================== */
+
+.jnt-job-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: var(--space-3);
+}
+
+.jnt-job-card {
+  padding: var(--space-3);
+  background-color: white;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius);
+  transition: border-color var(--transition);
+}
+
+.jnt-job-card:hover {
+  border-color: var(--color-border);
+}
+
+.jnt-job-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+.jnt-job-card__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-heading-md);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.jnt-job-card__source {
+  flex-shrink: 0;
+}
+
+.jnt-job-card__company {
+  font-size: var(--text-body);
+  font-weight: 500;
+  color: var(--color-text);
+  margin: 0 0 var(--space-1);
+}
+
+.jnt-job-card__meta {
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-1);
+}
+
+.jnt-job-card__salary {
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--color-text);
+  margin: 0 0 var(--space-1);
+}
+
+.jnt-job-card__posted {
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-2);
+}
+
+.jnt-job-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.jnt-job-card__actions .kn-btn {
+  text-decoration: none;
+}
+
+.jnt-badge {
+  padding: 4px var(--space-1);
+  font-size: var(--text-small);
+  font-weight: 500;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  background-color: transparent;
+  color: var(--color-text-muted);
+}
+
+.jnt-badge--linkedin {
+  border-color: #0a66c2;
+  color: #0a66c2;
+}
+
+.jnt-badge--naukri {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.jnt-badge--indeed {
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+}
+
+/* ==========================================================================
+   MODAL
+   ========================================================================== */
+
+.jnt-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(17, 17, 17, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition), visibility var(--transition);
+}
+
+.jnt-modal-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.jnt-modal-content {
+  max-width: 560px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.jnt-modal {
+  padding: var(--space-4);
+  background-color: white;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius);
+}
+
+.jnt-modal__header {
+  margin-bottom: var(--space-3);
+}
+
+.jnt-modal__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-heading-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 var(--space-1);
+}
+
+.jnt-modal__company {
+  font-size: var(--text-body);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.jnt-modal__body {
+  margin-bottom: var(--space-3);
+}
+
+.jnt-modal__label {
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 var(--space-1);
+}
+
+.jnt-modal__desc {
+  font-size: var(--text-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-2);
+}
+
+.jnt-modal__skills {
+  font-size: var(--text-body);
+  color: var(--color-text);
+  margin: 0;
+}
+
+.jnt-modal__footer {
+  display: flex;
+  gap: var(--space-2);
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Notification Tracker</title>
+  <link rel="stylesheet" href="../kodnest-design-system.css">
+  <link rel="stylesheet" href="job-tracker.css">
+</head>
+<body class="jnt-layout">
+  <!-- Top Navigation -->
+  <header class="jnt-nav">
+    <a href="#/" class="jnt-nav__brand">Job Notification Tracker</a>
+    <button type="button" class="jnt-nav__toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span class="jnt-nav__hamburger"></span>
+    </button>
+    <nav class="jnt-nav__links">
+      <a href="#/dashboard" class="jnt-nav__link">Dashboard</a>
+      <a href="#/saved" class="jnt-nav__link">Saved</a>
+      <a href="#/digest" class="jnt-nav__link">Digest</a>
+      <a href="#/settings" class="jnt-nav__link">Settings</a>
+      <a href="#/proof" class="jnt-nav__link">Proof</a>
+    </nav>
+  </header>
+
+  <!-- Page Content -->
+  <main class="jnt-main">
+    <div id="jnt-outlet" class="jnt-outlet">
+      <!-- Rendered by router -->
+    </div>
+  </main>
+
+  <!-- Job Detail Modal -->
+  <div id="jnt-modal-overlay" class="jnt-modal-overlay" aria-hidden="true">
+    <div id="jnt-modal-content" class="jnt-modal-content"></div>
+  </div>
+
+  <script src="jobs-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
